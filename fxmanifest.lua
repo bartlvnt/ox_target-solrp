@@ -21,6 +21,8 @@ shared_scripts {
 
 client_scripts {
     'client/main.lua',
+    -- SolRP: the player's interface style (SolRP / Lebegő) for the page, from szn_sound.
+    '@szn_sound/client/style_bridge.lua',
 }
 
 server_scripts {

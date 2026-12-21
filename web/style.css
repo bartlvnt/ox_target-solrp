@@ -45,15 +45,22 @@ p {
 }
 
 /* The options, vertically centred on the aim, starting a little right of it. */
-#options-wrapper {
+#target-list {
   position: absolute;
   top: 50%;
   left: calc(50% + 32 * var(--mpx));
+  transform: translateY(-50%);
+}
+#options-wrapper {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: calc(3 * var(--mpx));
-  transform: translateY(-50%);
+}
+/* The heading and the key caps belong to the "Lebegő" style (below). */
+#target-heading,
+.option-key {
+  display: none;
 }
 
 .option-container {
@@ -111,4 +118,122 @@ svg.option-icon {
 /* Browser preview only (js/demo.js): the street picture behind the page. */
 .demo-background {
   background: var(--color-bg) url("dev/preview.jpg") center / cover no-repeat;
+}
+
+/* ===== Lebegő (rp-szerver design/DESIGN.md 8.): the list floats beside the target ===== */
+/* No panel: a soft dark fog behind it, a heading (what you look at), numbered rows with key caps.
+ * The row under the mouse (or the first one) is white; the others are dimmer. */
+[data-theme="lebego"] #target-list {
+  top: 46%;
+  left: calc(50% + 150 * var(--lpx));
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--lpx));
+  padding: var(--leb-sheet-pad);
+  border-radius: var(--radius-s);
+  background: var(--leb-sheet);
+}
+[data-theme="lebego"] #target-list::before {
+  content: "";
+  position: absolute;
+  inset: calc(-80 * var(--lpx)) calc(-120 * var(--lpx));
+  z-index: -1;
+  background: var(--leb-fog-spot);
+  pointer-events: none;
+}
+[data-theme="lebego"] #target-heading:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--lpx));
+  text-shadow: var(--leb-shadow);
+  animation: option-in var(--dur-fast) var(--ease) both;
+}
+[data-theme="lebego"] .target-ring {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(38 * var(--lpx));
+  height: calc(38 * var(--lpx));
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 calc(1.5 * var(--lpx)) var(--color-text);
+  filter: var(--leb-icon-shadow);
+}
+[data-theme="lebego"] .target-ring .option-icon {
+  width: calc(17 * var(--lpx));
+  height: calc(17 * var(--lpx));
+  font-size: calc(15 * var(--lpx));
+  filter: none;
+}
+[data-theme="lebego"] .target-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--lpx));
+}
+[data-theme="lebego"] .target-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(22 * var(--lpx));
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+[data-theme="lebego"] .target-sub {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(11 * var(--lpx));
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+[data-theme="lebego"] #options-wrapper {
+  gap: calc(10 * var(--lpx));
+}
+[data-theme="lebego"] .option-container {
+  gap: calc(12 * var(--lpx));
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: calc(17 * var(--lpx));
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--leb-dim);
+  text-shadow: var(--leb-shadow);
+  transition: color var(--dur-fast) var(--ease);
+}
+[data-theme="lebego"] .option-label {
+  font-weight: 800;
+}
+[data-theme="lebego"] .option-container .option-icon {
+  display: none;
+}
+[data-theme="lebego"] .option-key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: calc(24 * var(--lpx));
+  height: calc(24 * var(--lpx));
+  padding: 0 calc(6 * var(--lpx));
+  box-sizing: border-box;
+  border-radius: calc(6 * var(--lpx));
+  background: var(--leb-key-off);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: calc(13 * var(--lpx));
+  font-weight: 800;
+  letter-spacing: 0;
+  text-shadow: none;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+[data-theme="lebego"] .option-container:hover,
+[data-theme="lebego"] #options-wrapper:not(:hover) .option-container:first-child {
+  background: none;
+  color: var(--color-text);
+  text-shadow: var(--leb-shadow-strong);
+}
+[data-theme="lebego"] .option-container:hover .option-key,
+[data-theme="lebego"] #options-wrapper:not(:hover) .option-container:first-child .option-key {
+  background: var(--color-text);
+  color: var(--color-ink);
 }

@@ -12,6 +12,8 @@ const PATHS = {
   trunk: "M4 9h16v10H4zM4 9l2-4h12l2 4M10 13h4",
   bank: "M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18",
   "chevron-left": "M15 6l-6 6 6 6",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  pin: "M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
 };
 
 // Font Awesome names (without "fa-") that we draw ourselves.
@@ -37,6 +39,8 @@ const FROM_FONT_AWESOME = {
   "building-columns": "bank",
   "circle-chevron-left": "chevron-left",
   "chevron-left": "chevron-left",
+  user: "user",
+  "location-dot": "pin",
 };
 
 const SVG = "http://www.w3.org/2000/svg";

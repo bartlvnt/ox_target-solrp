@@ -12,5 +12,8 @@
 "debug_vehicle": "(Hibakeresés) Jármű",
 "debug_object": "(Hibakeresés) Objekt",
 "toggle_targeting": "Célzó be- és kikapcsolása",
-"go_back": "Vissza"
+"go_back": "Vissza",
+"solrp_person": "Személy",
+"solrp_object": "Tárgy",
+"solrp_place": "Hely"
 }

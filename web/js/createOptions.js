@@ -22,6 +22,15 @@ export function createOptions(type, data, id, zoneId) {
   label.className = "option-label";
   label.textContent = data.label;
 
+  // SolRP: the key cap of the number key that picks it (1-6), shown by the "Lebegő" style.
+  const index = optionsWrapper.childElementCount + 1;
+  if (index <= 6) {
+    const key = document.createElement("span");
+    key.className = "option-key";
+    key.textContent = String(index);
+    option.appendChild(key);
+  }
+
   if (data.icon) option.appendChild(createIcon(data.icon));
   option.appendChild(label);
   option.className = "option-container";

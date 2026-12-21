@@ -1,6 +1,6 @@
 # ox_target – SolRP felület
 
-Az [overextended/ox_target](https://github.com/overextended/ox_target) v1.18.1 kiadása, a SolRP kinézetével. **Csak a `web/` mappa változott.** A Lua és a működés az eredeti. A kinézet a SolRP szerver repójának `design/` mappáját követi (`DESIGN.md`, `tokens.css`, `mockups/interakciok.html` „Nézz rá”).
+Az [overextended/ox_target](https://github.com/overextended/ox_target) v1.18.1 kiadása, a SolRP kinézetével. A `web/` mappa mellett (a Lebegő stílus óta) három kis Lua-változás van: `client/main.lua`, `fxmanifest.lua`, `locales/hu.json` + `en.json`. A célzás működése az eredeti. A kinézet a SolRP szerver repójának `design/` mappáját követi (`DESIGN.md`, `tokens.css`, `mockups/interakciok.html` „Nézz rá”).
 
 ## Mi változott
 
@@ -11,6 +11,11 @@ Az [overextended/ox_target](https://github.com/overextended/ox_target) v1.18.1 k
 | `js/icons.js` | A gyakori Font Awesome ikonok (autó, zár, csavarkulcs, doboz, számla, nagyító, vissza stb.) helyett a SolRP vonalas ikonjai jelennek meg. A többi Font Awesome marad. |
 | `js/createOptions.js` | A felirat `textContent`-tel kerül az oldalra (gyárilag `innerHTML`), így nem lehet benne HTML-t becsempészni. Az `iconColor` mezőt nem veszi figyelembe. |
 | `js/fetchNui.js`, `js/main.js`, `js/demo.js` | Böngészőben a hívások csak a konzolba mennek, és próbaadatok töltődnek be. A játékban a `demo.js` nem töltődik be. |
+| `js/theme.js` | A játékos felület-stílusa (SolRP / Lebegő, méret, sötét lap, kevesebb mozgás). A szerver repójának `design/theme/theme.ts` másolata sima JS-ben: a kettőt együtt kell változtatni. |
+| `style.css` (Lebegő) | A lista a célpont mellett lebeg (a képernyő közepétől jobbra), mögötte lágy sötét köd. Felül: kire/mire nézel (kör ikon, név, alatta pl. rendszám). Alatta számozott sorok gombjellel (1–6); az egér alatti (vagy az első) sor fehér, a többi halványabb. Ikon nincs. |
+| `client/main.lua` | **Fejléc:** a `setTarget` üzenet `target` mezőt is visz (jármű: név + rendszám; személy / tárgy / hely: felirat). **1–6:** amíg van lehetőség, a fegyverválasztó 1–6 gombjai le vannak tiltva, és a lenyomott szám kiválasztja az n-edik látható lehetőséget (kurzorral és anélkül is). |
+| `fxmanifest.lua` | `client_script '@szn_sound/client/style_bridge.lua'`: a stílus a szn_sound-ból jön. |
+| `locales/*.json` | `solrp_person`, `solrp_object`, `solrp_place` (Személy, Tárgy, Hely). |
 | `solrp/` | A SolRP tokenek és betűk másolata. Ne kézzel szerkeszd, hanem a `node web/scripts/sync-design.mjs` futtatásával frissítsd. |
 | `vendor/fontawesome/` | Font Awesome Free 7.3.1 (CSS és webfontok) helyben, a licencével. Ez ugyanaz a csomag, amit a gyári oldal a CDN-ről töltött be. |
 
@@ -26,7 +31,8 @@ cd web && python3 -m http.server 5192
 Próbák:
 - http://127.0.0.1:5192/index.html?demo=target: autó négy lehetőséggel, a mockup szerint;
 - `?demo=zone`: zóna, saját rajz nélküli Font Awesome ikonokkal és egy rejtett lehetőséggel;
-- `?demo=aim`: csak a célpont-jel, nincs célpont.
+- `?demo=aim`: csak a célpont-jel, nincs célpont;
+- `&theme=lebego`: a Lebegő stílus (pl. `?demo=target&theme=lebego`).
 
 A háttérkép (`web/dev/preview.jpg`) csak helyben van, nem kerül a repóba.
 
@@ -34,7 +40,9 @@ A háttérkép (`web/dev/preview.jpg`) csak helyben van, nem kerül a repóba.
 
 1. A szerveren a hivatalos `ox_target` v1.18.1 fut (ellenőrzés: az `fxmanifest.lua` `version` sora).
 2. A szerver `ox_target/web/` mappáját cseréld le ennek a repónak a `web/` mappájára (Windowson: `robocopy web <ox_target>\web /MIR`). A `dev/` mappát nem kell vinni.
-3. A teljes szerver újraindítása. Ha nem jó, a hivatalos kiadás `web/` mappája visszaállítja a gyári felületet.
+3. Másold át a `client/main.lua`, `fxmanifest.lua`, `locales/hu.json` és `locales/en.json` fájlt is.
+4. A `server.cfg`-ben a `szn_sound` az `ox_target` ELŐTT induljon (a manifest behúzza a `@szn_sound/client/style_bridge.lua`-t).
+5. A teljes szerver újraindítása. Ha nem jó, a hivatalos kiadás `web/`, `client/main.lua`, `fxmanifest.lua` és `locales/` fájljai visszaállítják a gyári állapotot.
 
 A Shadow PC-s lépésenkénti leírás a szerver repójában van: `docs/ox_lib-telepites.md`.
 
@@ -49,3 +57,14 @@ git rebase --onto vX.Y.Z v1.18.1 solrp   # vX.Y.Z: az új hivatalos kiadás
 - Ütközés akkor lehet, ha az új kiadás a `web/` fájljait is módosította. Ilyenkor a gyári változást kézzel átvesszük.
 - Utána ellenőrizd, hogy a NUI-üzenetek alakja (`client/main.lua`, `client/state.lua`: `visible`, `leftTarget`, `setTarget`) nem változott-e.
 - Írd át ebben a README-ben az alapverziót, és a szerver `CLAUDE.md`-jében az ox_target verzióját.
+
+## Feltételezések (a játékban ellenőrizendő)
+
+- A 157, 158, 160, 164, 165, 159 vezérlő a fegyverválasztó 1–6 gombja, és `DisableControlAction` mellett az `IsDisabledControlJustPressed` jelzi a lenyomásukat.
+- `GetLabelText(GetDisplayNameFromVehicleModel(model))` adja a jármű nevét (ha „NULL”, a modellnév marad).
+- NUI-fókusz és `SetNuiFocusKeepInput` mellett a számgomb nem fut le kétszer (a lap nem figyel billentyűt, csak a Lua üzenetére kattint).
+- A `@szn_sound/...` behúzás csak akkor megy, ha a szn_sound korábban indul.
+
+## Biztonság
+
+A fejléc és a gombjelek csak megjelenítés. A kiválasztás ugyanaz a `select` NUI-callback, mint gyárilag; a szerver felé semmi új nem megy. A fejléc szövege `textContent`-tel kerül az oldalra.

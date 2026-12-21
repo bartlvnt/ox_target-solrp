@@ -11,6 +11,7 @@ const demos = {
     send({ event: "visible", state: true });
     send({
       event: "setTarget",
+      target: { kind: "vehicle", title: "Sabre GT", sub: "49ODZ749" },
       options: {
         __global: [],
         vehicle: [
@@ -28,6 +29,7 @@ const demos = {
     send({ event: "visible", state: true });
     send({
       event: "setTarget",
+      target: { kind: "place", title: "Hely" },
       options: {},
       zones: [
         [

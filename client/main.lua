@@ -34,6 +34,30 @@ local mouseButton = GetConvarInt('ox_target:leftClick', 1) == 1 and 24 or 25
 local debug = GetConvarInt('ox_target:debug', 0) == 1
 local vec0 = vec3(0, 0, 0)
 
+-- SolRP: the number keys 1-6 pick the n-th visible option (the "Lebegő" style shows them as key
+-- caps). Weapon-wheel slot controls, disabled while a target has options.
+local NUMBER_KEYS = { 157, 158, 160, 164, 165, 159 }
+
+-- SolRP: a heading for the list, what the player is looking at. Display text only.
+---@param entity number
+---@param entityType number
+---@param model number | false
+---@param zoneCount number
+local function describeTarget(entity, entityType, model, zoneCount)
+    if entity and entity > 0 and entityType == 2 and model then
+        local name = GetDisplayNameFromVehicleModel(model)
+        local label = GetLabelText(name)
+        local plate = GetVehicleNumberPlateText(entity)
+        return { kind = 'vehicle', title = label ~= 'NULL' and label or name, sub = plate and plate:gsub('^%s+', ''):gsub('%s+$', '') or nil }
+    elseif entity and entity > 0 and entityType == 1 then
+        return { kind = 'person', title = locale('solrp_person') }
+    elseif entity and entity > 0 and entityType == 3 then
+        return { kind = 'object', title = locale('solrp_object') }
+    elseif zoneCount > 0 then
+        return { kind = 'place', title = locale('solrp_place') }
+    end
+end
+
 ---@param option OxTargetOption
 ---@param distance number
 ---@param endCoords vector3
@@ -152,6 +176,17 @@ local function startTargeting()
             DisableControlAction(0, 140, true)
             DisableControlAction(0, 141, true)
             DisableControlAction(0, 142, true)
+
+            -- SolRP: 1-6 picks an option, with or without the cursor (the page clicks it).
+            if hasTarget then
+                for i = 1, #NUMBER_KEYS do
+                    DisableControlAction(0, NUMBER_KEYS[i], true)
+
+                    if IsDisabledControlJustPressed(0, NUMBER_KEYS[i]) then
+                        SendNuiMessage(('{"event": "pressKey", "index": %d}'):format(i))
+                    end
+                end
+            end
 
             if state.isNuiFocused() then
                 DisableControlAction(0, 1, true)
@@ -316,6 +351,7 @@ local function startTargeting()
                     event = 'setTarget',
                     options = options,
                     zones = zones,
+                    target = describeTarget(entityHit, entityType, entityModel, #zones), -- SolRP
                 }, { sort_keys = true }))
             end
 
