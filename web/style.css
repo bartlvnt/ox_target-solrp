@@ -1,91 +1,114 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap");
-
-:root {
-  --color-default: #cfd2da;
-  --color-hover: white;
-}
+/* SolRP ox_target: the "Nézz rá" of design/mockups/interakciok.html. No panel, like the HUD:
+ * a small white ring on the aimed point, the options as plain shadowed lines beside it, the
+ * option under the mouse as a white pill with dark text. Sizes in mockup px: calc(N * var(--mpx)). */
 
 body {
   visibility: hidden;
   user-select: none;
   white-space: nowrap;
   margin: 0;
-  user-select: none;
   overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--color-text);
 }
 
 p {
   margin: 0;
 }
 
-.material-symbols-outlined {
-  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 40;
-}
-
+/* The aim: a ring with a dot. Dim while nothing is aimed at, full white on a target. */
 #eye {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 22pt;
-  fill: black;
+  width: calc(18 * var(--mpx));
+  height: calc(18 * var(--mpx));
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  box-shadow: 0 0 0 calc(2 * var(--mpx)) var(--color-text-muted), 0 0 calc(14 * var(--mpx)) rgba(0, 0, 0, 0.6);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+#eye::after {
+  content: "";
+  position: absolute;
+  inset: calc(6 * var(--mpx));
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  transition: background var(--dur-fast) var(--ease);
+}
+#eye.eye-hover {
+  transform: translate(-50%, -50%) scale(1);
+  box-shadow: 0 0 0 calc(2 * var(--mpx)) var(--color-text), 0 0 calc(14 * var(--mpx)) rgba(0, 0, 0, 0.6);
+}
+#eye.eye-hover::after {
+  background: var(--color-text);
 }
 
-.eye-hover {
-  fill: var(--color-default);
-}
-
+/* The options, vertically centred on the aim, starting a little right of it. */
 #options-wrapper {
   position: absolute;
-  top: calc(48.4%);
-  left: calc(50% + 18pt);
+  top: 50%;
+  left: calc(50% + 32 * var(--mpx));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(3 * var(--mpx));
+  transform: translateY(-50%);
 }
 
 .option-container {
-  color: var(--color-default);
   display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
   align-items: center;
-  font-family: "Nunito";
-  background: linear-gradient(
-    90deg,
-    rgba(20, 20, 20, 0.7) 0%,
-    rgba(20, 20, 20, 0.6) 66%,
-    rgba(47, 48, 53, 0) 100%
-  );
-  font-size: 11pt;
-  line-height: 22pt;
-  vertical-align: middle;
-  margin: 2pt;
-  transition: 300ms;
-  transform-origin: left top;
-  scale: 1;
-  height: 22pt;
-  width: 150pt;
-  top: 0;
+  gap: calc(10 * var(--mpx));
+  height: calc(30 * var(--mpx));
+  padding: 0 calc(12 * var(--mpx)) 0 calc(10 * var(--mpx));
+  border-radius: var(--radius-s);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text);
+  text-shadow: var(--shadow-text);
+  cursor: pointer;
+  animation: option-in var(--dur-fast) var(--ease) both;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .option-container:hover {
-  background: linear-gradient(
-    90deg,
-    rgba(30, 30, 30, 0.7) 0%,
-    rgba(30, 30, 30, 0.6) 66%,
-    rgba(57, 58, 63, 0) 100%
-  );
-  transform-origin: left top;
-  color: var(--color-hover);
-  margin-left: 4pt;
+  background: var(--color-text);
+  color: var(--color-ink);
+  text-shadow: none;
 }
 
+@keyframes option-in {
+  from { opacity: 0; transform: translateX(calc(-6 * var(--mpx))); }
+}
+
+/* SolRP line icons (svg) and Font Awesome icons (i) share one box. */
 .option-icon {
-  font-size: 12pt;
-  line-height: 22pt;
-  width: 14pt;
-  margin: 5pt;
-  color: var(--color-default);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(15 * var(--mpx));
+  height: calc(15 * var(--mpx));
+  font-size: calc(13 * var(--mpx));
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+svg.option-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.option-container:hover .option-icon {
+  filter: none;
 }
 
 .option-label {
-  font-weight: 500;
+  font-weight: 600;
+}
+
+/* Browser preview only (js/demo.js): the street picture behind the page. */
+.demo-background {
+  background: var(--color-bg) url("dev/preview.jpg") center / cover no-repeat;
 }

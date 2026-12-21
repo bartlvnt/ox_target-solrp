@@ -1,4 +1,5 @@
 import { fetchNui } from "./fetchNui.js";
+import { createIcon } from "./icons.js";
 
 const optionsWrapper = document.getElementById("options-wrapper");
 
@@ -11,16 +12,20 @@ function onClick() {
   setTimeout(() => (this.style.pointerEvents = "auto"), 100);
 }
 
+// SolRP: the option is built with DOM nodes and textContent (stock: innerHTML), so a label
+// cannot inject markup. `iconColor` is ignored: the options are white like the HUD.
 export function createOptions(type, data, id, zoneId) {
   if (data.hide) return;
 
   const option = document.createElement("div");
-  const iconElement = `<i class="fa-fw ${data.icon} option-icon" ${
-    data.iconColor ? `style = color:${data.iconColor} !important` : null
-  }"></i>`;
+  const label = document.createElement("p");
+  label.className = "option-label";
+  label.textContent = data.label;
 
-  option.innerHTML = `${iconElement}<p class="option-label">${data.label}</p>`;
+  if (data.icon) option.appendChild(createIcon(data.icon));
+  option.appendChild(label);
   option.className = "option-container";
+  option.style.animationDelay = `${optionsWrapper.childElementCount * 30}ms`;
   option.targetType = type;
   option.targetId = id;
   option.zoneId = zoneId;
