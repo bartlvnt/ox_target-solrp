@@ -9,7 +9,7 @@ function clean(value) {
   const v = value && typeof value === "object" ? value : {};
   const n = typeof v.scale === "number" && Number.isFinite(v.scale) ? v.scale : 1;
   return {
-    style: v.style === "lebego" ? "lebego" : "solrp",
+    style: v.style === "solrp" ? "solrp" : "lebego",
     scale: Math.round(Math.min(1.3, Math.max(0.8, n)) * 20) / 20,
     backdrop: v.backdrop === true,
     reduceMotion: v.reduceMotion === true,

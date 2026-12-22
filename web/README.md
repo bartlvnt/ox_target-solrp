@@ -19,6 +19,10 @@ Az [overextended/ox_target](https://github.com/overextended/ox_target) v1.18.1 k
 | `solrp/` | A SolRP tokenek és betűk másolata. Ne kézzel szerkeszd, hanem a `node web/scripts/sync-design.mjs` futtatásával frissítsd. |
 | `vendor/fontawesome/` | Font Awesome Free 7.3.1 (CSS és webfontok) helyben, a licencével. Ez ugyanaz a csomag, amit a gyári oldal a CDN-ről töltött be. |
 
+## Prémium UI, 1. lépés (`premium-ui` ág, 2026. 12. 22.)
+
+A narancs–pink átmenet csak a fő gombon van („ezt nyomd meg most”), sötét felirattal. Címek, kijelölések, vonalak fehérek; hibánál a piros mellett háromszög is van; a legkisebb betű 1080p-n 19 px (Manrope), illetve 20 px (Barlow Condensed). A Lebegő az alapértelmezett stílus. Szabályok: rp-szerver `design/DESIGN.md` 10., ellenőrzés: `node design/tools/premium_check.mjs --contrast` ugyanott. Ha a fenti leírás színátmenetes címet vagy kijelölést említ, az a `lebego` ág állapota. Vissza: `git checkout lebego`.
+
 ## Fejlesztés böngészőben (Mac)
 
 Build nincs, a fájlok közvetlenül futnak:
