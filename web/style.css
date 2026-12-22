@@ -1,6 +1,6 @@
-/* SolRP ox_target: the "Nézz rá" of design/mockups/interakciok.html. No panel, like the HUD:
- * a small white ring on the aimed point, the options as plain shadowed lines beside it, the
- * option under the mouse as a white pill with dark text. Sizes in mockup px: calc(N * var(--mpx)). */
+/* SolRP ox_target: the "Nézz rá" of design/mockups/interakciok.html. A small white ring on the aimed
+ * point; beside it every option on its own small dark plate that hugs the text, the chosen one white
+ * with dark text (rp-szerver design/DESIGN.md 10.4). Sizes in mockup px: calc(N * var(--mpx)). */
 
 body {
   visibility: hidden;
@@ -19,6 +19,8 @@ p {
 
 /* The aim: a ring with a dot. Dim while nothing is aimed at, full white on a target. */
 #eye {
+  /* A dark rim on both sides of the ring: it reads on snow too. */
+  --eye-rim: 0 0 0 calc(3 * var(--mpx)) var(--color-track-dark), inset 0 0 0 calc(1 * var(--mpx)) var(--color-track-dark);
   position: absolute;
   top: 50%;
   left: 50%;
@@ -26,7 +28,7 @@ p {
   height: calc(18 * var(--mpx));
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(0.8);
-  box-shadow: 0 0 0 calc(2 * var(--mpx)) var(--color-text-muted), 0 0 calc(14 * var(--mpx)) rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 calc(2 * var(--mpx)) var(--color-text-muted), var(--eye-rim);
   transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 #eye::after {
@@ -35,11 +37,12 @@ p {
   inset: calc(6 * var(--mpx));
   border-radius: 50%;
   background: var(--color-text-muted);
+  box-shadow: 0 0 0 calc(1 * var(--mpx)) var(--color-track-dark);
   transition: background var(--dur-fast) var(--ease);
 }
 #eye.eye-hover {
   transform: translate(-50%, -50%) scale(1);
-  box-shadow: 0 0 0 calc(2 * var(--mpx)) var(--color-text), 0 0 calc(14 * var(--mpx)) rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 calc(2 * var(--mpx)) var(--color-text), var(--eye-rim);
 }
 #eye.eye-hover::after {
   background: var(--color-text);
@@ -56,7 +59,7 @@ p {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: calc(3 * var(--mpx));
+  gap: calc(4 * var(--mpx));
 }
 /* The heading and the key caps belong to the "Lebegő" style (below). */
 #target-heading,
@@ -70,11 +73,13 @@ p {
   gap: calc(10 * var(--mpx));
   height: calc(30 * var(--mpx));
   padding: 0 calc(12 * var(--mpx)) 0 calc(10 * var(--mpx));
-  border-radius: var(--radius-s);
+  box-sizing: border-box;
+  border-radius: var(--radius-plate);
+  background: var(--color-plate);
+  box-shadow: var(--shadow-plate);
   font-size: var(--text-md);
   font-weight: 600;
   color: var(--color-text);
-  text-shadow: var(--shadow-text);
   cursor: pointer;
   animation: option-in var(--dur-fast) var(--ease) both;
   transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
@@ -82,8 +87,8 @@ p {
 
 .option-container:hover {
   background: var(--color-text);
+  box-shadow: var(--shadow-plate-on);
   color: var(--color-ink);
-  text-shadow: none;
 }
 
 @keyframes option-in {
@@ -99,7 +104,6 @@ p {
   width: calc(15 * var(--mpx));
   height: calc(15 * var(--mpx));
   font-size: calc(13.4 * var(--mpx));
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
 }
 svg.option-icon {
   fill: none;
@@ -108,10 +112,6 @@ svg.option-icon {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.option-container:hover .option-icon {
-  filter: none;
-}
-
 .option-label {
   font-weight: 600;
 }
@@ -121,91 +121,76 @@ svg.option-icon {
   background: var(--color-bg) url("dev/preview.jpg") center / cover no-repeat;
 }
 
-/* ===== Lebegő (rp-szerver design/DESIGN.md 8.): the list floats beside the target ===== */
-/* No panel: a soft dark fog behind it, a heading (what you look at), numbered rows with key caps.
- * The row under the mouse (or the first one) is white; the others are dimmer. */
+/* ===== Lebegő (rp-szerver design/DESIGN.md 8. and 10.4): the list floats beside the target ===== */
+/* A heading (what you look at) and numbered rows with key caps, each on its own plate. The row under the
+ * mouse (or the first one) is the white one. */
 [data-theme="lebego"] #target-list {
   top: 46%;
   left: calc(50% + 150 * var(--lpx));
   display: flex;
   flex-direction: column;
-  gap: calc(14 * var(--lpx));
-  padding: var(--leb-sheet-pad);
-  border-radius: var(--radius-s);
-  background: var(--leb-sheet);
-}
-/* Soft and dark behind the list in both styles (solrp/tokens.css .shade-spot). */
-#target-list::before {
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease);
-}
-/* Only while there is something to choose: over nothing it would be a dark spot. */
-.eye-hover ~ #target-list::before {
-  opacity: 1;
+  align-items: flex-start;
+  gap: calc(5 * var(--lpx));
 }
 [data-theme="lebego"] #target-heading:not([hidden]) {
   display: flex;
   align-items: center;
-  gap: calc(12 * var(--lpx));
-  text-shadow: var(--leb-shadow);
+  gap: calc(11 * var(--lpx));
+  padding: calc(8 * var(--lpx)) calc(15 * var(--lpx)) calc(8 * var(--lpx)) calc(9 * var(--lpx));
+  border-radius: var(--radius-plate);
+  background: var(--color-plate);
+  box-shadow: var(--shadow-plate);
   animation: option-in var(--dur-fast) var(--ease) both;
 }
 [data-theme="lebego"] .target-ring {
   flex: none;
   display: grid;
   place-items: center;
-  width: calc(38 * var(--lpx));
-  height: calc(38 * var(--lpx));
+  width: calc(36 * var(--lpx));
+  height: calc(36 * var(--lpx));
   border-radius: 50%;
   box-shadow: inset 0 0 0 calc(1.5 * var(--lpx)) var(--color-text);
-  filter: var(--leb-icon-shadow);
 }
 [data-theme="lebego"] .target-ring .option-icon {
   width: calc(17 * var(--lpx));
   height: calc(17 * var(--lpx));
   font-size: calc(16.8 * var(--lpx));
-  filter: none;
 }
 [data-theme="lebego"] .target-text {
   display: flex;
   flex-direction: column;
-  gap: calc(2 * var(--lpx));
+  gap: calc(1 * var(--lpx));
 }
 [data-theme="lebego"] .target-title {
   font-family: var(--font-display);
-  font-weight: var(--weight-title);
+  font-weight: 700;
   font-size: calc(22 * var(--lpx));
   line-height: var(--leading-title);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 [data-theme="lebego"] .target-sub {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: calc(16.8 * var(--lpx));
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--leb-soft);
+  color: var(--color-plate-soft);
 }
 [data-theme="lebego"] #options-wrapper {
-  gap: calc(10 * var(--lpx));
+  gap: calc(5 * var(--lpx));
 }
 [data-theme="lebego"] .option-container {
-  gap: calc(12 * var(--lpx));
-  height: auto;
-  padding: 0;
-  border-radius: 0;
+  gap: calc(11 * var(--lpx));
+  height: calc(38 * var(--lpx));
+  padding: 0 calc(15 * var(--lpx)) 0 calc(6 * var(--lpx));
   font-family: var(--font-display);
-  font-size: calc(17 * var(--lpx));
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-size: calc(18.5 * var(--lpx));
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--leb-dim);
-  text-shadow: var(--leb-shadow);
-  transition: color var(--dur-fast) var(--ease);
 }
 [data-theme="lebego"] .option-label {
-  font-weight: 800;
+  font-weight: 700;
 }
 [data-theme="lebego"] .option-container .option-icon {
   display: none;
@@ -214,28 +199,25 @@ svg.option-icon {
   flex: none;
   display: grid;
   place-items: center;
-  min-width: calc(24 * var(--lpx));
-  height: calc(24 * var(--lpx));
+  min-width: calc(26 * var(--lpx));
+  height: calc(26 * var(--lpx));
   padding: 0 calc(6 * var(--lpx));
   box-sizing: border-box;
   border-radius: calc(6 * var(--lpx));
-  background: var(--leb-key-off);
+  background: var(--color-plate-key);
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: calc(16.8 * var(--lpx));
-  font-weight: 800;
+  font-size: calc(17 * var(--lpx));
+  font-weight: 700;
   letter-spacing: 0;
-  text-shadow: none;
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 [data-theme="lebego"] .option-container:hover,
 [data-theme="lebego"] #options-wrapper:not(:hover) .option-container:first-child {
-  background: none;
-  color: var(--color-text);
-  text-shadow: var(--leb-shadow-strong);
+  background: var(--color-text);
+  box-shadow: var(--shadow-plate-on);
+  color: var(--color-ink);
 }
 [data-theme="lebego"] .option-container:hover .option-key,
 [data-theme="lebego"] #options-wrapper:not(:hover) .option-container:first-child .option-key {
-  background: var(--color-text);
-  color: var(--color-ink);
+  background: var(--color-ink);
 }

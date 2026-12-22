@@ -24,6 +24,18 @@ const demos = {
     });
   },
 
+  // The most rows with a number key, and labels longer than usual.
+  long: () => {
+    send({ event: "visible", state: true });
+    send({
+      event: "setTarget",
+      target: { kind: "vehicle", title: "Corvo GT Classic Cabrio", sub: "SOL 481" },
+      options: {
+        vehicle: ["Motorháztető felnyitása", "Átvizsgálás elsősegélycsomagért", "Csomagtartó", "Zárás", "Bilincsbe vert személy kiültetése", "Kerékcsere"].map((label) => ({ label, icon: "fa-solid fa-car" })),
+      },
+    });
+  },
+
   // A zone with Font Awesome icons we do not draw ourselves, and a hidden option.
   zone: () => {
     send({ event: "visible", state: true });
