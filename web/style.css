@@ -134,13 +134,14 @@ svg.option-icon {
   border-radius: var(--radius-s);
   background: var(--leb-sheet);
 }
-[data-theme="lebego"] #target-list::before {
-  content: "";
-  position: absolute;
-  inset: calc(-80 * var(--lpx)) calc(-120 * var(--lpx));
-  z-index: -1;
-  background: var(--leb-fog-spot);
-  pointer-events: none;
+/* Soft and dark behind the list in both styles (solrp/tokens.css .shade-spot). */
+#target-list::before {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+/* Only while there is something to choose: over nothing it would be a dark spot. */
+.eye-hover ~ #target-list::before {
+  opacity: 1;
 }
 [data-theme="lebego"] #target-heading:not([hidden]) {
   display: flex;
