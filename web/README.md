@@ -42,19 +42,14 @@ A háttérkép (`web/dev/preview.jpg`) csak helyben van, nem kerül a repóba.
 
 ## Telepítés a szerverre
 
-1. A szerveren a hivatalos `ox_target` v1.18.1 fut (ellenőrzés: az `fxmanifest.lua` `version` sora).
-2. A szerver `ox_target/web/` mappáját cseréld le ennek a repónak a `web/` mappájára (Windowson: `robocopy web <ox_target>\web /MIR`). A `dev/` mappát nem kell vinni.
-3. Másold át a `client/main.lua`, `fxmanifest.lua`, `solrp/style_bridge.lua`, `locales/hu.json` és `locales/en.json` fájlt is.
-4. A teljes szerver újraindítása. Ha nem jó, a hivatalos kiadás `web/`, `client/main.lua`, `fxmanifest.lua` és `locales/` fájljai visszaállítják a gyári állapotot.
-
-A Shadow PC-s lépésenkénti leírás a szerver repójában van: `docs/ox_lib-telepites.md`.
+A szerver repójának telepítője másolja fel (`tools/telepit.ps1`, leírás: `docs/ox_lib-telepites.md` ugyanott): ellenőrzi a gyári verziót (v1.18.1), ment, és átviszi, amit ez a fork megváltoztatott. Build nincs. Vissza: ugyanaz a script `-Vissza` kapcsolóval.
 
 ## Upstream frissítés átvétele
 
 ```sh
 git fetch upstream --tags
-git checkout solrp
-git rebase --onto vX.Y.Z v1.18.1 solrp   # vX.Y.Z: az új hivatalos kiadás
+git checkout premium-ui
+git rebase --onto vX.Y.Z v1.18.1  premium-ui   # vX.Y.Z: az új hivatalos kiadás
 ```
 
 - Ütközés akkor lehet, ha az új kiadás a `web/` fájljait is módosította. Ilyenkor a gyári változást kézzel átvesszük.
