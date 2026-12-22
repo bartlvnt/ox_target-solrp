@@ -121,95 +121,56 @@ svg.option-icon {
   background: var(--color-bg) url("dev/preview.jpg") center / cover no-repeat;
 }
 
-/* ===== Lebegő (rp-szerver design/DESIGN.md 8. and 10.4): the list floats beside the target ===== */
-/* A heading (what you look at) and numbered rows with key caps, each on its own plate. The row under the
- * mouse (or the first one) is the white one. */
+/* ===== Játékmenü (rp-szerver design/DESIGN.md 11.12): what you look at, then a plate for every option, the chosen one white ===== */
+/* calc(N * var(--jx)) = N px at 1080p. The row under the mouse (or the first one) is the white one; the number at its end picks it. */
 [data-theme="lebego"] #target-list {
-  top: 46%;
-  left: calc(50% + 150 * var(--lpx));
+  left: calc(50% + 42 * var(--jx));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: calc(5 * var(--lpx));
+  gap: calc(10 * var(--jx));
 }
 [data-theme="lebego"] #target-heading:not([hidden]) {
   display: flex;
   align-items: center;
-  gap: calc(11 * var(--lpx));
-  padding: calc(8 * var(--lpx)) calc(15 * var(--lpx)) calc(8 * var(--lpx)) calc(9 * var(--lpx));
+  gap: calc(14 * var(--jx));
+  padding: calc(9 * var(--jx)) calc(20 * var(--jx)) calc(9 * var(--jx)) calc(14 * var(--jx));
   border-radius: var(--radius-plate);
-  background: var(--color-plate);
-  box-shadow: var(--shadow-plate);
-  animation: option-in var(--dur-fast) var(--ease) both;
+  background: var(--jm-plate);
+  box-shadow: var(--jm-plate-shadow);
+  animation: option-in var(--jm-quick) var(--jm-ease-out) both;
 }
-[data-theme="lebego"] .target-ring {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: calc(36 * var(--lpx));
-  height: calc(36 * var(--lpx));
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 calc(1.5 * var(--lpx)) var(--color-text);
-}
-[data-theme="lebego"] .target-ring .option-icon {
-  width: calc(17 * var(--lpx));
-  height: calc(17 * var(--lpx));
-  font-size: calc(16.8 * var(--lpx));
-}
-[data-theme="lebego"] .target-text {
-  display: flex;
-  flex-direction: column;
-  gap: calc(1 * var(--lpx));
-}
-[data-theme="lebego"] .target-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: calc(22 * var(--lpx));
-  line-height: var(--leading-title);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-[data-theme="lebego"] .target-sub {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(16.8 * var(--lpx));
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-plate-soft);
-}
-[data-theme="lebego"] #options-wrapper {
-  gap: calc(5 * var(--lpx));
-}
+[data-theme="lebego"] .target-ring { flex: none; display: grid; place-items: center; width: calc(26 * var(--jx)); height: calc(26 * var(--jx)); }
+[data-theme="lebego"] .target-ring .option-icon { width: calc(26 * var(--jx)); height: calc(26 * var(--jx)); font-size: calc(22 * var(--jx)); }
+[data-theme="lebego"] .target-text { display: flex; flex-direction: column; }
+[data-theme="lebego"] .target-title { font-family: var(--font-display); font-weight: 700; font-size: calc(26 * var(--jx)); line-height: 1.08; letter-spacing: 0.015em; text-transform: uppercase; }
+[data-theme="lebego"] .target-sub { font-weight: 600; font-size: calc(17 * var(--jx)); line-height: 1.3; color: var(--jm-soft); }
+[data-theme="lebego"] #options-wrapper { gap: calc(8 * var(--jx)); }
 [data-theme="lebego"] .option-container {
-  gap: calc(11 * var(--lpx));
-  height: calc(38 * var(--lpx));
-  padding: 0 calc(15 * var(--lpx)) 0 calc(6 * var(--lpx));
-  font-family: var(--font-display);
-  font-size: calc(18.5 * var(--lpx));
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  gap: calc(14 * var(--jx));
+  height: auto;
+  min-height: calc(56 * var(--jx));
+  padding: calc(8 * var(--jx)) calc(12 * var(--jx)) calc(8 * var(--jx)) calc(16 * var(--jx));
+  font-size: calc(20 * var(--jx));
+  line-height: 1.3;
+  animation-duration: var(--jm-quick);
 }
-[data-theme="lebego"] .option-label {
-  font-weight: 700;
-}
-[data-theme="lebego"] .option-container .option-icon {
-  display: none;
-}
+[data-theme="lebego"] .option-label { font-weight: 700; }
+[data-theme="lebego"] .option-label:last-child { padding-right: calc(8 * var(--jx)); }
+[data-theme="lebego"] .option-icon { width: calc(24 * var(--jx)); height: calc(24 * var(--jx)); font-size: calc(20 * var(--jx)); }
 [data-theme="lebego"] .option-key {
+  order: 3;
   flex: none;
   display: grid;
   place-items: center;
-  min-width: calc(26 * var(--lpx));
-  height: calc(26 * var(--lpx));
-  padding: 0 calc(6 * var(--lpx));
+  min-width: calc(28 * var(--jx));
+  height: calc(28 * var(--jx));
+  margin-left: calc(6 * var(--jx));
   box-sizing: border-box;
-  border-radius: calc(6 * var(--lpx));
-  background: var(--color-plate-key);
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: calc(17 * var(--lpx));
+  border-radius: calc(7 * var(--jx));
+  box-shadow: var(--jm-key-line);
+  font-size: calc(17 * var(--jx));
   font-weight: 700;
-  letter-spacing: 0;
 }
 [data-theme="lebego"] .option-container:hover,
 [data-theme="lebego"] #options-wrapper:not(:hover) .option-container:first-child {
@@ -218,6 +179,7 @@ svg.option-icon {
   color: var(--color-ink);
 }
 [data-theme="lebego"] .option-container:hover .option-key,
-[data-theme="lebego"] #options-wrapper:not(:hover) .option-container:first-child .option-key {
-  background: var(--color-ink);
-}
+[data-theme="lebego"] #options-wrapper:not(:hover) .option-container:first-child .option-key { box-shadow: none; background: var(--color-ink); color: var(--color-text); }
+/* The aim: a white dot in a soft ring; the dark rims stay, for snow. */
+[data-theme="lebego"] #eye { width: calc(18 * var(--jx)); height: calc(18 * var(--jx)); --eye-rim: 0 0 0 calc(7.5 * var(--jx)) var(--color-track-dark); box-shadow: 0 0 0 calc(6 * var(--jx)) var(--color-outline), var(--eye-rim); }
+[data-theme="lebego"] #eye::after { inset: 0; box-shadow: 0 0 0 max(1px, calc(1.5 * var(--jx))) var(--color-track-dark); }
