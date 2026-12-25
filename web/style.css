@@ -48,6 +48,8 @@ p {
   background: var(--color-text);
 }
 
+#target-line { display: none; }
+
 /* The options, vertically centred on the aim, starting a little right of it. */
 #target-list {
   position: absolute;
@@ -121,55 +123,58 @@ svg.option-icon {
   background: var(--color-bg) url("dev/preview.jpg") center / cover no-repeat;
 }
 
-/* ===== Játékmenü (rp-szerver design/DESIGN.md 11.12): what you look at, then a plate for every option, the chosen one white ===== */
+/* ===== Játékmenü (rp-szerver design/DESIGN.md 11.12): what you look at in large letters, then a plate for every option, the chosen one white ===== */
 /* calc(N * var(--jx)) = N px at 1080p. The row under the mouse (or the first one) is the white one; the number at its end picks it. */
 [data-theme="lebego"] #target-list {
   left: calc(50% + 42 * var(--jx));
+  transform-origin: left center;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: calc(10 * var(--jx));
 }
+/* Its top and the line come from js/main.js lift(). It ends before the notices of ox_lib begin. */
+[data-theme="lebego"] #target-list.lifted { left: calc(50% + 104 * var(--jx)); transform: none; }
+[data-theme="lebego"] #target-line:not([hidden]) { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; animation: line-in var(--jm-in) var(--jm-ease-out); }
+#target-line path { fill: none; stroke: var(--color-text); stroke-width: calc(2 * var(--jx)); }
+#target-line path:first-child { stroke: var(--color-track-dark); stroke-width: calc(4.5 * var(--jx)); }
+@keyframes line-in { from { opacity: 0; } }
 [data-theme="lebego"] #target-heading:not([hidden]) {
   display: flex;
   align-items: center;
   gap: calc(14 * var(--jx));
-  padding: calc(9 * var(--jx)) calc(20 * var(--jx)) calc(9 * var(--jx)) calc(14 * var(--jx));
-  border-radius: var(--radius-plate);
-  background: var(--jm-plate);
-  box-shadow: var(--jm-plate-shadow);
+  margin-bottom: calc(12 * var(--jx));
   animation: option-in var(--jm-quick) var(--jm-ease-out) both;
 }
-[data-theme="lebego"] .target-ring { flex: none; display: grid; place-items: center; width: calc(26 * var(--jx)); height: calc(26 * var(--jx)); }
-[data-theme="lebego"] .target-ring .option-icon { width: calc(26 * var(--jx)); height: calc(26 * var(--jx)); font-size: calc(22 * var(--jx)); }
-[data-theme="lebego"] .target-text { display: flex; flex-direction: column; }
-[data-theme="lebego"] .target-title { font-family: var(--font-display); font-weight: 700; font-size: calc(26 * var(--jx)); line-height: 1.08; letter-spacing: 0.015em; text-transform: uppercase; }
-[data-theme="lebego"] .target-sub { font-weight: 600; font-size: calc(17 * var(--jx)); line-height: 1.3; color: var(--jm-soft); }
-[data-theme="lebego"] #options-wrapper { gap: calc(8 * var(--jx)); }
+[data-theme="lebego"] .target-title { font-family: var(--font-display); font-weight: 800; font-size: calc(50 * var(--jx)); line-height: 1.08; text-transform: uppercase; text-shadow: var(--shadow-contour); }
+[data-theme="lebego"] .target-sub { margin-top: calc(8 * var(--jx)); padding: calc(5 * var(--jx)) calc(10 * var(--jx)); border-radius: calc(7 * var(--jx)); background: var(--color-text); box-shadow: var(--shadow-plate-on); font-family: var(--font-display); font-weight: 800; font-size: calc(21 * var(--jx)); font-variant-numeric: normal; line-height: 1; color: var(--color-ink); }
+[data-theme="lebego"] #options-wrapper { align-items: stretch; gap: calc(8 * var(--jx)); }
 [data-theme="lebego"] .option-container {
-  gap: calc(14 * var(--jx));
+  gap: calc(16 * var(--jx));
+  min-width: calc(360 * var(--jx));
   height: auto;
-  min-height: calc(56 * var(--jx));
-  padding: calc(8 * var(--jx)) calc(12 * var(--jx)) calc(8 * var(--jx)) calc(16 * var(--jx));
+  min-height: calc(66 * var(--jx));
+  padding: calc(8 * var(--jx)) calc(14 * var(--jx)) calc(8 * var(--jx)) calc(18 * var(--jx));
   font-size: calc(20 * var(--jx));
   line-height: 1.3;
   animation-duration: var(--jm-quick);
 }
-[data-theme="lebego"] .option-label { font-weight: 700; }
-[data-theme="lebego"] .option-label:last-child { padding-right: calc(8 * var(--jx)); }
-[data-theme="lebego"] .option-icon { width: calc(24 * var(--jx)); height: calc(24 * var(--jx)); font-size: calc(20 * var(--jx)); }
+[data-theme="lebego"] .option-label { flex: 1; font-weight: 700; }
+[data-theme="lebego"] .option-icon { width: calc(27 * var(--jx)); height: calc(27 * var(--jx)); font-size: calc(22 * var(--jx)); }
+[data-theme="lebego"] svg.option-icon { stroke-width: 1.9; }
 [data-theme="lebego"] .option-key {
   order: 3;
   flex: none;
   display: grid;
   place-items: center;
-  min-width: calc(28 * var(--jx));
-  height: calc(28 * var(--jx));
+  min-width: calc(30 * var(--jx));
+  height: calc(30 * var(--jx));
   margin-left: calc(6 * var(--jx));
   box-sizing: border-box;
-  border-radius: calc(7 * var(--jx));
+  border-radius: calc(6 * var(--jx));
+  background: var(--jm-tile-on);
   box-shadow: var(--jm-key-line);
-  font-size: calc(17 * var(--jx));
+  font-family: var(--font-display);
+  font-size: calc(20 * var(--jx));
   font-weight: 700;
 }
 [data-theme="lebego"] .option-container:hover,
@@ -180,6 +185,8 @@ svg.option-icon {
 }
 [data-theme="lebego"] .option-container:hover .option-key,
 [data-theme="lebego"] #options-wrapper:not(:hover) .option-container:first-child .option-key { box-shadow: none; background: var(--color-ink); color: var(--color-text); }
-/* The aim: a white dot in a soft ring; the dark rims stay, for snow. */
+/* The aim: a small white dot in a soft ring; on something it opens into a white ring. The dark rims stay, for snow. */
 [data-theme="lebego"] #eye { width: calc(18 * var(--jx)); height: calc(18 * var(--jx)); --eye-rim: 0 0 0 calc(7.5 * var(--jx)) var(--color-track-dark); box-shadow: 0 0 0 calc(6 * var(--jx)) var(--color-outline), var(--eye-rim); }
 [data-theme="lebego"] #eye::after { inset: 0; box-shadow: 0 0 0 max(1px, calc(1.5 * var(--jx))) var(--color-track-dark); }
+[data-theme="lebego"] #eye.eye-hover { width: calc(52 * var(--jx)); height: calc(52 * var(--jx)); background: var(--color-selected); box-shadow: inset 0 0 0 calc(2 * var(--jx)) var(--color-text), inset 0 0 0 calc(3.3 * var(--jx)) var(--color-track-dark), 0 0 0 calc(1.3 * var(--jx)) var(--color-track-dark); }
+[data-theme="lebego"] #eye.eye-hover::after { inset: calc(17 * var(--jx)); }

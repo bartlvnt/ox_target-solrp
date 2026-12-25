@@ -8,7 +8,7 @@ const PATHS = {
   box: "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8",
   invoice: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7",
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
-  hood: "M4 15l3-7h10l3 7M4 15h16v3H4zM9 11h6",
+  hood: "M3 16h18M5 16l2-5h8l4 5M7 11l3-7 9 5",
   trunk: "M4 9h16v10H4zM4 9l2-4h12l2 4M10 13h4",
   bank: "M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18",
   "chevron-left": "M15 6l-6 6 6 6",
@@ -19,6 +19,7 @@ const PATHS = {
 // Font Awesome names (without "fa-") that we draw ourselves.
 const FROM_FONT_AWESOME = {
   car: "car",
+  hood: "hood",
   "car-side": "car",
   "car-rear": "trunk",
   lock: "lock",

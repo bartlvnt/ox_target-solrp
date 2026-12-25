@@ -11,14 +11,14 @@ const demos = {
     send({ event: "visible", state: true });
     send({
       event: "setTarget",
-      target: { kind: "vehicle", title: "Sabre GT", sub: "49ODZ749" },
+      target: { kind: "vehicle", title: "Corvo GT", sub: "SOL 481" },
       options: {
         __global: [],
         vehicle: [
-          { label: "Motorháztető", icon: "fa-solid fa-car" },
-          { label: "Átvizsgálás", icon: "fa-solid fa-magnifying-glass" },
-          { label: "Csomagtartó", icon: "fa-solid fa-car-rear" },
-          { label: "Zárás", icon: "fa-solid fa-lock" },
+          { label: "Motorháztető", icon: "fa-solid fa-hood" },
+          { label: "Csomagtartó", icon: "fa-solid fa-box" },
+          { label: "Bezárom", icon: "fa-solid fa-lock" },
+          { label: "Átnézem", icon: "fa-solid fa-magnifying-glass" },
         ],
       },
     });
@@ -33,6 +33,16 @@ const demos = {
       options: {
         vehicle: ["Motorháztető felnyitása", "Átvizsgálás elsősegélycsomagért", "Csomagtartó", "Zárás", "Bilincsbe vert személy kiültetése", "Kerékcsere"].map((label) => ({ label, icon: "fa-solid fa-car" })),
       },
+    });
+  },
+
+  // More than fits over the aim: the list stays beside it.
+  many: () => {
+    send({ event: "visible", state: true });
+    send({
+      event: "setTarget",
+      target: { kind: "person", title: "Játékos" },
+      options: { player: Array.from({ length: 12 }, (_, i) => ({ label: `Lehetőség ${i + 1}`, icon: "fa-solid fa-user" })) },
     });
   },
 

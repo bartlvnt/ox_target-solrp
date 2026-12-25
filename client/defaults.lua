@@ -116,7 +116,7 @@ api.addGlobalVehicle({
     },
     {
         name = 'ox_target:bonnet',
-        icon = 'fa-solid fa-car',
+        icon = 'fa-solid fa-hood', -- SolRP: our own drawing (web/js/icons.js)
         label = locale('toggle_hood'),
         offset = vec3(0.5, 1, 0.5),
         distance = 2,

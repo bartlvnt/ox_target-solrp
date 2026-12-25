@@ -1,41 +1,66 @@
 import "./theme.js";
 import { createOptions } from "./createOptions.js";
-import { createIcon } from "./icons.js";
 
 const optionsWrapper = document.getElementById("options-wrapper");
 const heading = document.getElementById("target-heading");
 const body = document.body;
 const eye = document.getElementById("eye");
 
-// SolRP: what the player looks at, above the list ("Lebegő" style; the plain style hides it).
-const KIND_ICON = { vehicle: "fa-solid fa-car", person: "fa-solid fa-user", object: "fa-solid fa-box", place: "fa-solid fa-location-dot" };
+const list = document.getElementById("target-list");
+const line = document.getElementById("target-line");
 
 function clear() {
   optionsWrapper.innerHTML = "";
   heading.replaceChildren();
   heading.hidden = true;
+  line.setAttribute("hidden", "");
+  list.style.top = "";
+  list.style.transform = "";
+  list.classList.remove("lifted");
 }
 
+// SolRP: what the player looks at, above the list ("Lebegő" style; the plain style hides it).
 function setHeading(target) {
   heading.replaceChildren();
   heading.hidden = !target || typeof target.title !== "string";
   if (heading.hidden) return;
-  const ring = document.createElement("span");
-  ring.className = "target-ring";
-  ring.appendChild(createIcon(KIND_ICON[target.kind] ?? "fa-solid fa-eye"));
-  const text = document.createElement("span");
-  text.className = "target-text";
   const title = document.createElement("span");
   title.className = "target-title";
   title.textContent = target.title;
-  text.appendChild(title);
+  heading.append(title);
+  // The number plate, on a plate.
   if (typeof target.sub === "string" && target.sub) {
     const sub = document.createElement("span");
     sub.className = "target-sub";
     sub.textContent = target.sub;
-    text.appendChild(sub);
+    heading.append(sub);
   }
-  heading.append(ring, text);
+}
+
+// SolRP, "Lebegő" style: the list stands up and to the right of the aim, and a line goes from the aim to its first row, so that it does not cover what the
+// player looks at. Where it does not fit (many rows, a narrow screen) it stays beside the aim, as in the plain style.
+function lift() {
+  const first = optionsWrapper.firstElementChild;
+  if (!first || document.documentElement.dataset.theme !== "lebego") return;
+  const px = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16; // one px at 1080p, with the player's interface size
+  const x = window.innerWidth / 2;
+  const y = window.innerHeight / 2;
+  const row = y - 270 * px;
+  list.classList.add("lifted");
+  const top = row - (first.offsetTop + first.offsetHeight / 2);
+  if (top < 16 * px || top + list.offsetHeight > window.innerHeight - 24 * px || list.offsetLeft + list.offsetWidth > window.innerWidth - 24 * px) {
+    list.classList.remove("lifted");
+    // Taller than the screen: all of it a little smaller, so that every row can be reached.
+    const most = window.innerHeight - 32 * px;
+    if (list.offsetHeight > most) list.style.transform = `translateY(-50%) scale(${most / list.offsetHeight})`;
+    return;
+  }
+  list.style.top = `${top}px`;
+  const elbow = x + 60 * px;
+  const from = (26 * px) / Math.hypot(elbow - x, row - y);
+  const d = `M${x + (elbow - x) * from} ${y + (row - y) * from}L${elbow} ${row}H${list.offsetLeft}`;
+  for (const path of line.children) path.setAttribute("d", d);
+  line.removeAttribute("hidden");
 }
 
 window.addEventListener("message", (event) => {
@@ -77,6 +102,8 @@ window.addEventListener("message", (event) => {
           });
         }
       }
+
+      lift();
     }
   }
 });

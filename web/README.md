@@ -25,6 +25,10 @@ A narancs–pink átmenet csak a fő gombon van („ezt nyomd meg most”), söt
 
 **2026. 12. 24. óta a Lebegőben a fő gomb fehér** (rp-szerver `design/DESIGN.md` 11.2); a narancs–pink ott az ünnepé és a logóé, ebben a forkban nem jelenik meg. A SolRP-nézet nem változott.
 
+## Új felületek, 14. szakasz (2026. 12. 25., csak Lebegő)
+
+Fölül nagyban, mire nézel, járműnél mellette fehér lapkán a rendszám. A lista a ponttól jobbra fent áll, és vonal megy hozzá (`js/main.js` `lift()`); ha nem fér el, a pont mellett marad, vonal nélkül. A Luában csak a motorháztető jele új (`client/defaults.lua`). Próbák: `?demo=long`, `?demo=many`.
+
 ## Fejlesztés böngészőben (Mac)
 
 Build nincs, a fájlok közvetlenül futnak:
